@@ -3,815 +3,680 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>โปรแกรมบัญชี - เสือใหญ่คาเฟ่</title>
+  <title>บัญชีเสือใหญ่คาเฟ่ (ใช้ง่าย)</title>
   <style>
-    /* ตั้งค่าสีสไตล์วินเทจ/อบอุ่น สบายตา และตัวหนังสือใหญ่ */
     :root {
-      --bg-color: #faf6f0;       /* ครีมอุ่น */
-      --card-bg: #ffffff;
-      --primary: #4a6b53;        /* เขียวพาสเทลเข้ม อ่านง่าย */
-      --primary-hover: #3b5742;
-      --accent: #d9822b;         /* ส้มอบอุ่น */
-      --danger: #c0392b;         /* แดงขาดทุน/ลบ */
-      --success: #27ae60;        /* เขียวกำไร */
-      --text-main: #2c2c2c;
-      --text-muted: #5f5f5f;
-      --border: #dcd3c6;
+      --bg: #faf6f0;
+      --card: #ffffff;
+      --ink: #2b2118;
+      --muted: #6d5d4f;
+      --accent: #b85d28;
+      --accent-soft: #f6e7dc;
+      --ok: #1f7a4c;
+      --bad: #b92b27;
+      --border: #dfd3c3;
     }
 
-    * {
-      box-sizing: border-box;
-      font-family: "Sarabun", "Tahoma", "Leelawadee UI", sans-serif;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 0;
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      font-size: 20px; /* ตัวหนังสือใหญ่พิเศษ */
+      font-family: "Sarabun", "Noto Sans Thai", Tahoma, sans-serif;
+      font-size: 20px;
       line-height: 1.5;
+      background: var(--bg);
+      color: var(--ink);
     }
 
-    /* ส่วนหัวร้าน */
     header {
-      background-color: var(--primary);
-      color: #fff;
-      padding: 20px;
-      text-align: center;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+      background: var(--card);
+      border-bottom: 3px solid var(--accent);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
 
-    header h1 {
+    .brand h1 {
       margin: 0;
-      font-size: 32px;
-      letter-spacing: 0.5px;
+      font-size: 28px;
+      color: var(--accent);
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 16px;
+      color: var(--muted);
     }
 
-    header p {
-      margin: 6px 0 0;
-      font-size: 18px;
-      opacity: 0.9;
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    /* เมนูแท็บปุ่มใหญ่ */
     nav {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      padding: 16px;
-      background-color: #efe7dc;
-      border-bottom: 2px solid var(--border);
+      gap: 8px;
+      padding: 14px 24px;
+      background: #f1e9de;
+      border-bottom: 1px solid var(--border);
     }
 
-    nav button {
-      font-size: 20px;
-      font-weight: bold;
-      padding: 14px 22px;
-      border: 2px solid var(--primary);
-      border-radius: 12px;
-      background-color: #fff;
-      color: var(--primary);
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    nav button:hover {
-      background-color: #e6efe8;
-    }
-
-    nav button.active {
-      background-color: var(--primary);
-      color: #fff;
-    }
-
-    /* พื้นที่เนื้อหา */
-    main {
-      max-width: 960px;
-      margin: 24px auto;
-      padding: 0 16px 60px;
-    }
-
-    .tab-content {
-      display: none;
-    }
-
-    .tab-content.active {
-      display: block;
-    }
-
-    .card {
-      background: var(--card-bg);
+    .tab-btn {
+      font-size: 19px;
+      font-weight: 700;
+      padding: 12px 18px;
       border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 24px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
     }
 
-    .card h2 {
-      margin-top: 0;
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 20px auto;
+      padding: 0 20px 60px;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .page-header h2 {
+      margin: 0;
       font-size: 26px;
-      color: var(--primary);
-      border-bottom: 2px solid #efe7dc;
-      padding-bottom: 10px;
     }
 
-    /* กล่องสรุปตัวเลขใหญ่ */
+    .btn {
+      font-size: 19px;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-pdf { background: #2c5e8a; color: #fff; }
+    .btn-danger { background: #fde8e8; color: var(--bad); border: 1px solid #f5b5b5; padding: 6px 12px; font-size: 16px; }
+    .btn-soft { background: var(--accent-soft); color: var(--ink); border: 1px solid var(--border); }
+
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
       margin-bottom: 20px;
     }
 
-    .stat-box {
-      background: #faf6f0;
+    .stat {
+      background: var(--card);
       border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      text-align: center;
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .stat .label { font-size: 17px; color: var(--muted); }
+    .stat .val { font-size: 32px; font-weight: 800; margin-top: 4px; }
+    .ok { color: var(--ok); }
+    .bad { color: var(--bad); }
+
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
     }
 
-    .stat-box .label {
-      font-size: 18px;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .stat-box .value {
-      font-size: 32px;
-      font-weight: bold;
-    }
-
-    .text-green { color: var(--success); }
-    .text-red { color: var(--danger); }
-    .text-orange { color: var(--accent); }
-
-    /* ฟอร์มกรอกข้อมูล */
-    .form-grid {
+    .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
       align-items: end;
     }
 
-    .form-group {
+    label {
       display: flex;
       flex-direction: column;
-    }
-
-    .form-group label {
-      font-size: 18px;
-      font-weight: bold;
-      margin-bottom: 6px;
+      gap: 6px;
+      font-size: 17px;
+      font-weight: 700;
     }
 
     input, select {
-      font-size: 20px;
-      padding: 12px;
-      border: 2px solid #bfb3a3;
+      font-size: 19px;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
       border-radius: 10px;
-      background-color: #fff;
-      width: 100%;
+      background: #fff;
+      color: var(--ink);
     }
 
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--primary);
-      background-color: #f9fcf9;
-    }
-
-    /* ปุ่มกด */
-    .btn {
-      font-size: 20px;
-      font-weight: bold;
-      padding: 14px 20px;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      color: #fff;
-      background-color: var(--primary);
-      transition: 0.2s;
-    }
-
-    .btn:hover {
-      background-color: var(--primary-hover);
-    }
-
-    .btn-danger {
-      background-color: var(--danger);
-      padding: 8px 14px;
-      font-size: 16px;
-    }
-
-    .btn-small {
-      padding: 8px 14px;
-      font-size: 18px;
-    }
-
-    .btn-orange {
-      background-color: var(--accent);
-    }
-
-    /* ตาราง */
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 16px;
-      font-size: 19px;
+      margin-top: 8px;
+      font-size: 18px;
     }
-
     th, td {
-      border: 1px solid var(--border);
-      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 10px;
       text-align: left;
     }
-
     th {
-      background-color: #efe7dc;
-      font-weight: bold;
+      background: #f6efe6;
+      font-weight: 800;
     }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
 
-    td.num, th.num {
-      text-align: right;
-    }
+    .print-only-title { display: none; }
 
-    td.center, th.center {
-      text-align: center;
-    }
-
-    .empty-msg {
-      text-align: center;
-      color: var(--text-muted);
-      padding: 20px;
-      font-size: 19px;
-    }
-
-    .date-bar {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-
-    .date-bar input[type="date"] {
-      width: auto;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: bold;
-      color: #fff;
-    }
-    .badge-low { background-color: var(--danger); }
-    .badge-ok { background-color: var(--success); }
-
-    @media (max-width: 600px) {
-      body { font-size: 18px; }
-      header h1 { font-size: 26px; }
-      nav button { width: 100%; }
-      table { font-size: 16px; }
-      th, td { padding: 8px; }
+    @media print {
+      header, nav, .no-print { display: none !important; }
+      body { background: #fff; font-size: 15px; }
+      main { max-width: 100%; margin: 0; padding: 0; }
+      .page { display: none !important; }
+      .page.active { display: block !important; }
+      .card, .stat { border: 1px solid #999; break-inside: avoid; }
+      .print-only-title {
+        display: block;
+        margin-bottom: 12px;
+        border-bottom: 2px solid #000;
+        padding-bottom: 6px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>🐯 เสือใหญ่คาเฟ่ - SUEA YAI CAFE</h1>
-    <p>โปรแกรมบัญชีร้านแบบง่าย ๆ (ข้อมูลบันทึกในเครื่องอัตโนมัติ)</p>
-  </header>
+<header>
+  <div class="brand">
+    <h1>เสือใหญ่คาเฟ่ — สมุดบัญชีใช้ง่าย</h1>
+    <p>ข้อมูลบันทึกอัตโนมัติในเครื่องนี้ • ตัวใหญ่ อ่านง่าย • กดเซฟ PDF ได้ทุกหน้า</p>
+  </div>
+  <div class="top-actions no-print">
+    <label style="flex-direction:row;align-items:center;gap:8px;font-size:18px;">
+      <span>วันที่ดู:</span>
+      <input type="date" id="globalDate" onchange="renderAll()" />
+    </label>
+    <button class="btn btn-soft" onclick="seedSampleIfEmpty()">เติมตัวอย่าง</button>
+  </div>
+</header>
 
-  <nav>
-    <button class="active" onclick="openTab('summary', this)">📊 สรุปกำไร/ขาดทุน</button>
-    <button onclick="openTab('sales', this)">💰 ยอดขายรายวัน</button>
-    <button onclick="openTab('expenses', this)">💸 ต้นทุน/ค่าใช้จ่าย</button>
-    <button onclick="openTab('inventory', this)">📦 คลังสินค้า</button>
-    <button onclick="openTab('payroll', this)">👷 ค่าแรงพนักงาน</button>
-  </nav>
+<nav class="no-print">
+  <button class="tab-btn active" data-tab="sales" onclick="switchTab('sales')">1. ยอดขายรายวัน</button>
+  <button class="tab-btn" data-tab="cost" onclick="switchTab('cost')">2. ต้นทุน / กำไร-ขาดทุน</button>
+  <button class="tab-btn" data-tab="stock" onclick="switchTab('stock')">3. คลังสินค้าปัจจุบัน</button>
+  <button class="tab-btn" data-tab="wage" onclick="switchTab('wage')">4. ค่าแรงพนักงานรายวัน</button>
+</nav>
 
-  <main>
+<main>
+  <!-- 1. ยอดขายรายวัน -->
+  <section id="page-sales" class="page active">
+    <div class="print-only-title">
+      <h2>รายงานสรุปยอดขายรายวัน — เสือใหญ่คาเฟ่</h2>
+      <p class="print-date"></p>
+    </div>
 
-    <!-- 1. หน้าสรุปกำไร / ขาดทุน -->
-    <section id="summary" class="tab-content active">
-      <div class="card">
-        <h2>📊 สรุปยอดขาย ต้นทุน และกำไร/ขาดทุน</h2>
-        <div class="date-bar">
-          <label for="summaryDate"><strong>เลือกวันที่ต้องการดู:</strong></label>
-          <input type="date" id="summaryDate" onchange="renderAll()" />
-          <button class="btn btn-small" onclick="setToday()">วันนี้</button>
-        </div>
+    <div class="page-header">
+      <h2>สรุปยอดขายรายวัน</h2>
+      <button class="btn btn-pdf no-print" onclick="exportPDF('สรุปยอดขายรายวัน')">บันทึกหน้านี้เป็น PDF</button>
+    </div>
 
-        <div class="summary-grid">
-          <div class="stat-box">
-            <div class="label">ยอดขายรวมวันนี้</div>
-            <div class="value text-green" id="sumSales">0 บาท</div>
-          </div>
-          <div class="stat-box">
-            <div class="label">ต้นทุน/ค่าใช้จ่ายรวมวันนี้</div>
-            <div class="value text-orange" id="sumExpenses">0 บาท</div>
-          </div>
-          <div class="stat-box">
-            <div class="label" id="profitLabel">กำไร / ขาดทุนสุทธิ</div>
-            <div class="value" id="sumProfit">0 บาท</div>
-          </div>
-        </div>
-        <p id="profitMessage" style="font-size: 22px; font-weight: bold; text-align: center; margin: 10px 0 0;"></p>
+    <div class="summary-grid">
+      <div class="stat">
+        <div class="label">ยอดขายรวมวันนี้</div>
+        <div class="val ok" id="salesTotal">0 บาท</div>
       </div>
-
-      <div class="card">
-        <h2>📋 รายการทั้งหมดของวันที่เลือก</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>ประเภท</th>
-              <th>รายการ</th>
-              <th class="num">จำนวนเงิน (บาท)</th>
-            </tr>
-          </thead>
-          <tbody id="summaryTableBody"></tbody>
-        </table>
+      <div class="stat">
+        <div class="label">จำนวนบิล / รายการ</div>
+        <div class="val" id="salesCount">0 รายการ</div>
       </div>
-    </section>
+    </div>
 
-    <!-- 2. หน้ายอดขายรายวัน -->
-    <section id="sales" class="tab-content">
-      <div class="card">
-        <h2>💰 บันทึกยอดขายรายวัน</h2>
-        <div class="form-grid">
-          <div class="form-group">
-            <label>วันที่</label>
-            <input type="date" id="saleDate" />
-          </div>
-          <div class="form-group">
-            <label>รายการขาย (เช่น กาแฟ, พิซซ่า)</label>
-            <input type="text" id="saleItem" placeholder="เช่น ยอดขายหน้าร้านช่วงเช้า" />
-          </div>
-          <div class="form-group">
-            <label>จำนวนเงิน (บาท)</label>
-            <input type="number" id="saleAmount" placeholder="0" min="0" />
-          </div>
-          <div class="form-group">
-            <button class="btn" onclick="addSale()">+ เพิ่มยอดขาย</button>
-          </div>
-        </div>
+    <div class="card no-print">
+      <h3>เพิ่มยอดขาย</h3>
+      <div class="form-row">
+        <label>รายการอาหาร/เครื่องดื่ม
+          <input type="text" id="saleItem" placeholder="เช่น พิซซ่าเตาถ่าน" />
+        </label>
+        <label>จำนวน
+          <input type="number" id="saleQty" min="1" value="1" />
+        </label>
+        <label>ราคาต่อหน่วย (บาท)
+          <input type="number" id="salePrice" min="0" step="1" placeholder="180" />
+        </label>
+        <button class="btn btn-primary" onclick="addSale()">+ บันทึกยอดขาย</button>
       </div>
+    </div>
 
-      <div class="card">
-        <h2>ประวัติยอดขาย (ทั้งหมด)</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>วันที่</th>
-              <th>รายการ</th>
-              <th class="num">จำนวนเงิน (บาท)</th>
-              <th class="center">ลบ</th>
-            </tr>
-          </thead>
-          <tbody id="salesTableBody"></tbody>
-        </table>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>รายการ</th>
+            <th class="num">จำนวน</th>
+            <th class="num">ราคา/หน่วย</th>
+            <th class="num">รวมเงิน</th>
+            <th class="no-print">ลบ</th>
+          </tr>
+        </thead>
+        <tbody id="salesBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. ต้นทุนรายวัน / ค่าใช้จ่ายอื่น ๆ / กำไร-ขาดทุน -->
+  <section id="page-cost" class="page">
+    <div class="print-only-title">
+      <h2>รายงานต้นทุน ค่าใช้จ่าย และกำไร-ขาดทุน — เสือใหญ่คาเฟ่</h2>
+      <p class="print-date"></p>
+    </div>
+
+    <div class="page-header">
+      <h2>สรุปต้นทุนรายวัน / ค่าใช้จ่ายอื่น ๆ & กำไร-ขาดทุน</h2>
+      <button class="btn btn-pdf no-print" onclick="exportPDF('ต้นทุนและกำไรขาดทุน')">บันทึกหน้านี้เป็น PDF</button>
+    </div>
+
+    <div class="summary-grid">
+      <div class="stat">
+        <div class="label">ยอดขายวันนี้</div>
+        <div class="val ok" id="pnlSales">0 บาท</div>
       </div>
-    </section>
-
-    <!-- 3. หน้าต้นทุนรายวัน / ค่าใช้จ่ายอื่น ๆ -->
-    <section id="expenses" class="tab-content">
-      <div class="card">
-        <h2>💸 บันทึกต้นทุน / ค่าใช้จ่ายอื่น ๆ</h2>
-        <div class="form-grid">
-          <div class="form-group">
-            <label>วันที่</label>
-            <input type="date" id="expDate" />
-          </div>
-          <div class="form-group">
-            <label>รายการจ่าย (เช่น ซื้อผัก, ค่าน้ำแข็ง, ถ่าน)</label>
-            <input type="text" id="expItem" placeholder="เช่น ซื้อวัตถุดิบทำพิซซ่า" />
-          </div>
-          <div class="form-group">
-            <label>จำนวนเงิน (บาท)</label>
-            <input type="number" id="expAmount" placeholder="0" min="0" />
-          </div>
-          <div class="form-group">
-            <button class="btn btn-orange" onclick="addExpense()">+ เพิ่มรายจ่าย</button>
-          </div>
-        </div>
+      <div class="stat">
+        <div class="label">ต้นทุน + ค่าใช้จ่ายอื่น ๆ</div>
+        <div class="val bad" id="pnlCost">0 บาท</div>
       </div>
-
-      <div class="card">
-        <h2>ประวัติต้นทุน / ค่าใช้จ่าย (ทั้งหมด)</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>วันที่</th>
-              <th>รายการ</th>
-              <th class="num">จำนวนเงิน (บาท)</th>
-              <th class="center">ลบ</th>
-            </tr>
-          </thead>
-          <tbody id="expensesTableBody"></tbody>
-        </table>
+      <div class="stat">
+        <div class="label">กำไร / ขาดทุน สุทธิ</div>
+        <div class="val" id="pnlNet">0 บาท</div>
       </div>
-    </section>
+    </div>
 
-    <!-- 4. หน้าคลังสินค้าปัจจุบัน -->
-    <section id="inventory" class="tab-content">
-      <div class="card">
-        <h2>📦 เพิ่มรายการสินค้าในคลัง</h2>
-        <div class="form-grid">
-          <div class="form-group">
-            <label>ชื่อสินค้า / วัตถุดิบ</label>
-            <input type="text" id="invName" placeholder="เช่น เมล็ดกาแฟ, แป้งพิซซ่า" />
-          </div>
-          <div class="form-group">
-            <label>จำนวนคงเหลือ</label>
-            <input type="number" id="invQty" placeholder="0" min="0" />
-          </div>
-          <div class="form-group">
-            <label>หน่วยนับ (เช่น ถุง, ขวด, กก.)</label>
-            <input type="text" id="invUnit" placeholder="เช่น ถุง" />
-          </div>
-          <div class="form-group">
-            <button class="btn" onclick="addInventory()">+ เพิ่มเข้าคลัง</button>
-          </div>
-        </div>
+    <div class="card no-print">
+      <h3>เพิ่มต้นทุน / ค่าใช้จ่าย</h3>
+      <div class="form-row">
+        <label>ประเภท
+          <select id="costType">
+            <option value="ต้นทุนวัตถุดิบ">ต้นทุนวัตถุดิบ</option>
+            <option value="ค่าแก๊ส/ฟืน/ถ่าน">ค่าแก๊ส/ฟืน/ถ่าน</option>
+            <option value="ค่าไฟ/น้ำ">ค่าไฟ/น้ำ</option>
+            <option value="ค่าใช้จ่ายอื่น ๆ">ค่าใช้จ่ายอื่น ๆ</option>
+          </select>
+        </label>
+        <label>รายละเอียด
+          <input type="text" id="costNote" placeholder="เช่น แป้งพิซซ่า, ใบกะเพรา" />
+        </label>
+        <label>จำนวนเงิน (บาท)
+          <input type="number" id="costAmount" min="0" step="1" placeholder="500" />
+        </label>
+        <button class="btn btn-primary" onclick="addCost()">+ บันทึกรายจ่าย</button>
       </div>
+    </div>
 
-      <div class="card">
-        <h2>รายการคลังสินค้าปัจจุบัน</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>ชื่อสินค้า</th>
-              <th class="center">จำนวนคงเหลือ</th>
-              <th class="center">ปรับจำนวน</th>
-              <th class="center">สถานะ</th>
-              <th class="center">ลบ</th>
-            </tr>
-          </thead>
-          <tbody id="inventoryTableBody"></tbody>
-        </table>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>ประเภท</th>
+            <th>รายละเอียด</th>
+            <th class="num">จำนวนเงิน</th>
+            <th class="no-print">ลบ</th>
+          </tr>
+        </thead>
+        <tbody id="costBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. คลังสินค้าปัจจุบัน -->
+  <section id="page-stock" class="page">
+    <div class="print-only-title">
+      <h2>รายงานคลังสินค้าปัจจุบัน — เสือใหญ่คาเฟ่</h2>
+      <p class="print-date"></p>
+    </div>
+
+    <div class="page-header">
+      <h2>คลังสินค้าปัจจุบัน</h2>
+      <button class="btn btn-pdf no-print" onclick="exportPDF('คลังสินค้าปัจจุบัน')">บันทึกหน้านี้เป็น PDF</button>
+    </div>
+
+    <div class="card no-print">
+      <h3>เพิ่ม / ปรับสต็อกสินค้า</h3>
+      <div class="form-row">
+        <label>ชื่อสินค้า/วัตถุดิบ
+          <input type="text" id="stockName" placeholder="เช่น เมล็ดกาแฟ, ชีส" />
+        </label>
+        <label>คงเหลือ
+          <input type="number" id="stockQty" min="0" step="0.5" value="10" />
+        </label>
+        <label>หน่วย
+          <input type="text" id="stockUnit" placeholder="ถุง / กก. / กล่อง" />
+        </label>
+        <button class="btn btn-primary" onclick="addStock()">+ บันทึกสต็อก</button>
       </div>
-    </section>
+    </div>
 
-    <!-- 5. หน้าคำนวณค่าแรงพนักงานรายวัน -->
-    <section id="payroll" class="tab-content">
-      <div class="card">
-        <h2>👷 คำนวณค่าแรงพนักงานรายวัน</h2>
-        <div class="form-grid">
-          <div class="form-group">
-            <label>ชื่อพนักงาน</label>
-            <input type="text" id="empName" placeholder="เช่น น้องเอ, พี่บี" />
-          </div>
-          <div class="form-group">
-            <label>ค่าแรงต่อวัน (บาท)</label>
-            <input type="number" id="empRate" placeholder="เช่น 350" min="0" />
-          </div>
-          <div class="form-group">
-            <label>มาทำงานกี่วัน</label>
-            <input type="number" id="empDays" placeholder="เช่น 1" min="0" step="0.5" />
-          </div>
-          <div class="form-group">
-            <button class="btn" onclick="addEmployee()">+ เพิ่ม/บันทึกพนักงาน</button>
-          </div>
-        </div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>ชื่อสินค้า/วัตถุดิบ</th>
+            <th class="num">คงเหลือ</th>
+            <th>หน่วย</th>
+            <th class="no-print">ปรับด่วน</th>
+          </tr>
+        </thead>
+        <tbody id="stockBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. คำนวณค่าแรงพนักงานรายวัน -->
+  <section id="page-wage" class="page">
+    <div class="print-only-title">
+      <h2>รายงานคำนวณค่าแรงพนักงานรายวัน — เสือใหญ่คาเฟ่</h2>
+      <p class="print-date"></p>
+    </div>
+
+    <div class="page-header">
+      <h2>คำนวณค่าแรงพนักงานรายวัน</h2>
+      <button class="btn btn-pdf no-print" onclick="exportPDF('ค่าแรงพนักงานรายวัน')">บันทึกหน้านี้เป็น PDF</button>
+    </div>
+
+    <div class="summary-grid">
+      <div class="stat">
+        <div class="label">รวมค่าแรงที่ต้องจ่าย</div>
+        <div class="val" id="wageTotal">0 บาท</div>
       </div>
+    </div>
 
-      <div class="card">
-        <h2>สรุปค่าแรงพนักงาน</h2>
-        <div class="stat-box" style="margin-bottom: 16px;">
-          <div class="label">รวมค่าแรงพนักงานทั้งหมดที่ต้องจ่าย</div>
-          <div class="value text-orange" id="totalPayroll">0 บาท</div>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th>ชื่อพนักงาน</th>
-              <th class="num">ค่าแรง/วัน</th>
-              <th class="center">จำนวนวัน</th>
-              <th class="num">รวมต้องจ่าย (บาท)</th>
-              <th class="center">จัดการ</th>
-            </tr>
-          </thead>
-          <tbody id="payrollTableBody"></tbody>
-        </table>
+    <div class="card no-print">
+      <h3>เพิ่มพนักงาน</h3>
+      <div class="form-row">
+        <label>ชื่อพนักงาน
+          <input type="text" id="empName" placeholder="เช่น พี่สมชาย" />
+        </label>
+        <label>มาทำงาน (วัน)
+          <input type="number" id="empDays" min="0" step="0.5" value="1" />
+        </label>
+        <label>ค่าแรงต่อวัน (บาท)
+          <input type="number" id="empRate" min="0" step="1" value="400" />
+        </label>
+        <button class="btn btn-primary" onclick="addEmployee()">+ บันทึกค่าแรง</button>
       </div>
-    </section>
+    </div>
 
-  </main>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>ชื่อพนักงาน</th>
+            <th class="num">จำนวนวัน</th>
+            <th class="num">รายวัน (บาท)</th>
+            <th class="num">รวมค่าแรง</th>
+            <th class="no-print">ลบ</th>
+          </tr>
+        </thead>
+        <tbody id="wageBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
 
-  <script>
-    // ดึงข้อมูลจาก LocalStorage (ถ้าไม่มีให้เริ่มเป็นค่าว่าง)
-    let sales = JSON.parse(localStorage.getItem('syc_sales')) || [];
-    let expenses = JSON.parse(localStorage.getItem('syc_expenses')) || [];
-    let inventory = JSON.parse(localStorage.getItem('syc_inventory')) || [];
-    let employees = JSON.parse(localStorage.getItem('syc_employees')) || [];
+<script>
+  const STORAGE_KEY = "suea_yai_cafe_acc_v1";
 
-    // ฟังก์ชันวันที่ปัจจุบัน (YYYY-MM-DD)
-    function getTodayStr() {
-      const today = new Date();
-      const offset = today.getTimezoneOffset() * 60000;
-      return new Date(today.getTime() - offset).toISOString().split('T')[0];
-    }
+  function todayStr() {
+    const d = new Date();
+    const off = d.getTimezoneOffset() * 60000;
+    return new Date(d - off).toISOString().slice(0, 10);
+  }
 
-    function setToday() {
-      const t = getTodayStr();
-      document.getElementById('summaryDate').value = t;
-      document.getElementById('saleDate').value = t;
-      document.getElementById('expDate').value = t;
-      renderAll();
-    }
+  let state = loadState();
 
-    // สลับแท็บหน้าต่าง
-    function openTab(tabId, btn) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('nav button').forEach(el => el.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      btn.classList.add('active');
-      renderAll();
-    }
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return { salesByDate: {}, costsByDate: {}, stock: [], employees: [] };
+  }
 
-    // บันทึกข้อมูลลงเครื่อง
-    function saveData() {
-      localStorage.setItem('syc_sales', JSON.stringify(sales));
-      localStorage.setItem('syc_expenses', JSON.stringify(expenses));
-      localStorage.setItem('syc_inventory', JSON.stringify(inventory));
-      localStorage.setItem('syc_employees', JSON.stringify(employees));
-    }
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
 
-    function formatMoney(num) {
-      return Number(num).toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-    }
-
-    // ===== 1. เพิ่มยอดขาย =====
-    function addSale() {
-      const date = document.getElementById('saleDate').value || getTodayStr();
-      const item = document.getElementById('saleItem').value.trim();
-      const amount = parseFloat(document.getElementById('saleAmount').value);
-
-      if (!item || isNaN(amount) || amount <= 0) {
-        alert('กรุณากรอกชื่อรายการขาย และจำนวนเงินให้ถูกต้องครับ');
-        return;
-      }
-
-      sales.push({ id: Date.now(), date, item, amount });
-      document.getElementById('saleItem').value = '';
-      document.getElementById('saleAmount').value = '';
-      saveData();
-      renderAll();
-    }
-
-    function deleteSale(id) {
-      if (confirm('ต้องการลบรายการยอดขายนี้ใช่ไหมครับ?')) {
-        sales = sales.filter(s => s.id !== id);
-        saveData();
-        renderAll();
-      }
-    }
-
-    // ===== 2. เพิ่มต้นทุน / ค่าใช้จ่าย =====
-    function addExpense() {
-      const date = document.getElementById('expDate').value || getTodayStr();
-      const item = document.getElementById('expItem').value.trim();
-      const amount = parseFloat(document.getElementById('expAmount').value);
-
-      if (!item || isNaN(amount) || amount <= 0) {
-        alert('กรุณากรอกรายการค่าใช้จ่าย และจำนวนเงินให้ถูกต้องครับ');
-        return;
-      }
-
-      expenses.push({ id: Date.now(), date, item, amount });
-      document.getElementById('expItem').value = '';
-      document.getElementById('expAmount').value = '';
-      saveData();
-      renderAll();
-    }
-
-    function deleteExpense(id) {
-      if (confirm('ต้องการลบรายการค่าใช้จ่ายนี้ใช่ไหมครับ?')) {
-        expenses = expenses.filter(e => e.id !== id);
-        saveData();
-        renderAll();
-      }
-    }
-
-    // ===== 3. คลังสินค้า =====
-    function addInventory() {
-      const name = document.getElementById('invName').value.trim();
-      const qty = parseFloat(document.getElementById('invQty').value);
-      const unit = document.getElementById('invUnit').value.trim() || 'ชิ้น';
-
-      if (!name || isNaN(qty) || qty < 0) {
-        alert('กรุณากรอกชื่อสินค้าและจำนวนให้ถูกต้องครับ');
-        return;
-      }
-
-      inventory.push({ id: Date.now(), name, qty, unit });
-      document.getElementById('invName').value = '';
-      document.getElementById('invQty').value = '';
-      document.getElementById('invUnit').value = '';
-      saveData();
-      renderAll();
-    }
-
-    function changeInvQty(id, delta) {
-      const item = inventory.find(i => i.id === id);
-      if (item) {
-        item.qty = Math.max(0, item.qty + delta);
-        saveData();
-        renderAll();
-      }
-    }
-
-    function deleteInventory(id) {
-      if (confirm('ต้องการลบสินค้านี้ออกจากคลังใช่ไหมครับ?')) {
-        inventory = inventory.filter(i => i.id !== id);
-        saveData();
-        renderAll();
-      }
-    }
-
-    // ===== 4. ค่าแรงพนักงาน =====
-    function addEmployee() {
-      const name = document.getElementById('empName').value.trim();
-      const rate = parseFloat(document.getElementById('empRate').value);
-      const days = parseFloat(document.getElementById('empDays').value);
-
-      if (!name || isNaN(rate) || rate < 0 || isNaN(days) || days < 0) {
-        alert('กรุณากรอกชื่อ ค่าแรงต่อวัน และจำนวนวันให้ถูกต้องครับ');
-        return;
-      }
-
-      employees.push({ id: Date.now(), name, rate, days });
-      document.getElementById('empName').value = '';
-      document.getElementById('empRate').value = '';
-      document.getElementById('empDays').value = '';
-      saveData();
-      renderAll();
-    }
-
-    function changeEmpDays(id, delta) {
-      const emp = employees.find(e => e.id === id);
-      if (emp) {
-        emp.days = Math.max(0, emp.days + delta);
-        saveData();
-        renderAll();
-      }
-    }
-
-    function deleteEmployee(id) {
-      if (confirm('ต้องการลบรายชื่อพนักงานคนนี้ใช่ไหมครับ?')) {
-        employees = employees.filter(e => e.id !== id);
-        saveData();
-        renderAll();
-      }
-    }
-
-    // ===== แสดงผลทั้งหมด =====
-    function renderAll() {
-      const selectedDate = document.getElementById('summaryDate').value || getTodayStr();
-
-      // --- คำนวณหน้าสรุป ---
-      const daySales = sales.filter(s => s.date === selectedDate);
-      const dayExpenses = expenses.filter(e => e.date === selectedDate);
-
-      const totalSale = daySales.reduce((sum, s) => sum + s.amount, 0);
-      const totalExp = dayExpenses.reduce((sum, e) => sum + e.amount, 0);
-      const profit = totalSale - totalExp;
-
-      document.getElementById('sumSales').textContent = formatMoney(totalSale) + ' บาท';
-      document.getElementById('sumExpenses').textContent = formatMoney(totalExp) + ' บาท';
-
-      const profitEl = document.getElementById('sumProfit');
-      const profitLabel = document.getElementById('profitLabel');
-      const profitMsg = document.getElementById('profitMessage');
-
-      if (profit > 0) {
-        profitLabel.textContent = 'กำไรสุทธิวันนี้';
-        profitEl.textContent = '+' + formatMoney(profit) + ' บาท';
-        profitEl.className = 'value text-green';
-        profitMsg.textContent = '🎉 ยอดเยี่ยมครับ! วันนี้ร้านมีกำไร ' + formatMoney(profit) + ' บาท';
-        profitMsg.className = 'text-green';
-      } else if (profit < 0) {
-        profitLabel.textContent = 'ขาดทุนสุทธิวันนี้';
-        profitEl.textContent = formatMoney(profit) + ' บาท';
-        profitEl.className = 'value text-red';
-        profitMsg.textContent = '⚠️ วันนี้รายจ่ายมากกว่ารายรับ ' + formatMoney(Math.abs(profit)) + ' บาท';
-        profitMsg.className = 'text-red';
-      } else {
-        profitLabel.textContent = 'กำไร / ขาดทุนสุทธิ';
-        profitEl.textContent = '0 บาท';
-        profitEl.className = 'value';
-        profitMsg.textContent = 'วันนี้เท่าทุน (ยังไม่มีกำไรหรือขาดทุน)';
-        profitMsg.className = '';
-      }
-
-      // ตารางรวมของวันที่เลือก
-      const sumBody = document.getElementById('summaryTableBody');
-      const combined = [
-        ...daySales.map(s => ({ type: 'ขาย', item: s.item, amount: s.amount, cls: 'text-green', sign: '+' })),
-        ...dayExpenses.map(e => ({ type: 'จ่าย/ต้นทุน', item: e.item, amount: e.amount, cls: 'text-red', sign: '-' }))
+  function seedSampleIfEmpty() {
+    const d = document.getElementById("globalDate").value;
+    if (!state.salesByDate[d] || state.salesByDate[d].length === 0) {
+      state.salesByDate[d] = [
+        { id: crypto.randomUUID(), item: "พิซซ่าเตาถ่าน", qty: 4, price: 199 },
+        { id: crypto.randomUUID(), item: "ผัดกะเพรา", qty: 12, price: 65 },
+        { id: crypto.randomUUID(), item: "ผัดไทย", qty: 8, price: 70 },
+        { id: crypto.randomUUID(), item: "เสือใหญ่ฟลายส์", qty: 6, price: 89 }
       ];
-
-      if (combined.length === 0) {
-        sumBody.innerHTML = '<tr><td colspan="3" class="empty-msg">ยังไม่มีรายการในวันที่เลือกครับ</td></tr>';
-      } else {
-        sumBody.innerHTML = combined.map(c => `
-          <tr>
-            <td><strong>${c.type}</strong></td>
-            <td>${c.item}</td>
-            <td class="num ${c.cls}"><strong>${c.sign}${formatMoney(c.amount)}</strong></td>
-          </tr>
-        `).join('');
-      }
-
-      // --- ตารางยอดขายทั้งหมด ---
-      const salesBody = document.getElementById('salesTableBody');
-      if (sales.length === 0) {
-        salesBody.innerHTML = '<tr><td colspan="4" class="empty-msg">ยังไม่มีข้อมูลยอดขายครับ</td></tr>';
-      } else {
-        salesBody.innerHTML = [...sales].reverse().map(s => `
-          <tr>
-            <td>${s.date}</td>
-            <td>${s.item}</td>
-            <td class="num text-green"><strong>+${formatMoney(s.amount)}</strong></td>
-            <td class="center"><button class="btn btn-danger" onclick="deleteSale(${s.id})">ลบ</button></td>
-          </tr>
-        `).join('');
-      }
-
-      // --- ตารางต้นทุน/ค่าใช้จ่ายทั้งหมด ---
-      const expBody = document.getElementById('expensesTableBody');
-      if (expenses.length === 0) {
-        expBody.innerHTML = '<tr><td colspan="4" class="empty-msg">ยังไม่มีข้อมูลต้นทุน/ค่าใช้จ่ายครับ</td></tr>';
-      } else {
-        expBody.innerHTML = [...expenses].reverse().map(e => `
-          <tr>
-            <td>${e.date}</td>
-            <td>${e.item}</td>
-            <td class="num text-red"><strong>-${formatMoney(e.amount)}</strong></td>
-            <td class="center"><button class="btn btn-danger" onclick="deleteExpense(${e.id})">ลบ</button></td>
-          </tr>
-        `).join('');
-      }
-
-      // --- ตารางคลังสินค้า ---
-      const invBody = document.getElementById('inventoryTableBody');
-      if (inventory.length === 0) {
-        invBody.innerHTML = '<tr><td colspan="5" class="empty-msg">ยังไม่มีสินค้าในคลังครับ</td></tr>';
-      } else {
-        invBody.innerHTML = inventory.map(i => {
-          const isLow = i.qty <= 5;
-          return `
-            <tr>
-              <td><strong>${i.name}</strong></td>
-              <td class="center"><strong>${i.qty}</strong> ${i.unit}</td>
-              <td class="center">
-                <button class="btn btn-small btn-orange" onclick="changeInvQty(${i.id}, -1)">-</button>
-                <button class="btn btn-small" onclick="changeInvQty(${i.id}, 1)">+</button>
-              </td>
-              <td class="center">
-                <span class="badge ${isLow ? 'badge-low' : 'badge-ok'}">${isLow ? 'ใกล้หมด!' : 'ปกติ'}</span>
-              </td>
-              <td class="center"><button class="btn btn-danger" onclick="deleteInventory(${i.id})">ลบ</button></td>
-            </tr>
-          `;
-        }).join('');
-      }
-
-      // --- ตารางค่าแรงพนักงาน ---
-      const payBody = document.getElementById('payrollTableBody');
-      let totalPay = 0;
-      if (employees.length === 0) {
-        payBody.innerHTML = '<tr><td colspan="5" class="empty-msg">ยังไม่มีรายชื่อพนักงานครับ</td></tr>';
-      } else {
-        payBody.innerHTML = employees.map(e => {
-          const sub = e.rate * e.days;
-          totalPay += sub;
-          return `
-            <tr>
-              <td><strong>${e.name}</strong></td>
-              <td class="num">${formatMoney(e.rate)}</td>
-              <td class="center">
-                <button class="btn btn-small btn-orange" onclick="changeEmpDays(${e.id}, -1)">-</button>
-                <strong style="margin: 0 8px;">${e.days}</strong>
-                <button class="btn btn-small" onclick="changeEmpDays(${e.id}, 1)">+</button>
-              </td>
-              <td class="num"><strong>${formatMoney(sub)}</strong></td>
-              <td class="center"><button class="btn btn-danger" onclick="deleteEmployee(${e.id})">ลบ</button></td>
-            </tr>
-          `;
-        }).join('');
-      }
-      document.getElementById('totalPayroll').textContent = formatMoney(totalPay) + ' บาท';
     }
+    if (!state.costsByDate[d] || state.costsByDate[d].length === 0) {
+      state.costsByDate[d] = [
+        { id: crypto.randomUUID(), type: "ต้นทุนวัตถุดิบ", note: "เนื้อสัตว์ ผัก ชีส", amount: 950 },
+        { id: crypto.randomUUID(), type: "ค่าแก๊ส/ฟืน/ถ่าน", note: "ถ่านเตาพิซซ่า", amount: 220 }
+      ];
+    }
+    if (state.stock.length === 0) {
+      state.stock = [
+        { id: crypto.randomUUID(), name: "แป้งพิซซ่า", qty: 25, unit: "ก้อน" },
+        { id: crypto.randomUUID(), name: "ใบกะเพรา", qty: 5, unit: "กก." },
+        { id: crypto.randomUUID(), name: "เมล็ดกาแฟ", qty: 4, unit: "ถุง" }
+      ];
+    }
+    if (state.employees.length === 0) {
+      state.employees = [
+        { id: crypto.randomUUID(), name: "พี่แดง", days: 6, rate: 400 },
+        { id: crypto.randomUUID(), name: "น้องบี", days: 5, rate: 380 }
+      ];
+    }
+    saveState();
+    renderAll();
+  }
 
-    // เริ่มต้นโปรแกรม
-    setToday();
-  </script>
+  function switchTab(tab) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page-" + tab).classList.add("active");
+  }
+
+  function fmt(n) {
+    return Number(n || 0).toLocaleString("th-TH") + " บาท";
+  }
+
+  function currentDate() {
+    return document.getElementById("globalDate").value;
+  }
+
+  function addSale() {
+    const item = document.getElementById("saleItem").value.trim();
+    const qty = Number(document.getElementById("saleQty").value);
+    const price = Number(document.getElementById("salePrice").value);
+    if (!item || qty <= 0 || price < 0) return alert("กรอกชื่อรายการ จำนวน และราคาให้ครบครับ");
+    const d = currentDate();
+    state.salesByDate[d] = state.salesByDate[d] || [];
+    state.salesByDate[d].push({ id: crypto.randomUUID(), item, qty, price });
+    document.getElementById("saleItem").value = "";
+    document.getElementById("salePrice").value = "";
+    saveState();
+    renderAll();
+  }
+
+  function delSale(id) {
+    const d = currentDate();
+    state.salesByDate[d] = (state.salesByDate[d] || []).filter(x => x.id !== id);
+    saveState();
+    renderAll();
+  }
+
+  function addCost() {
+    const type = document.getElementById("costType").value;
+    const note = document.getElementById("costNote").value.trim() || "-";
+    const amount = Number(document.getElementById("costAmount").value);
+    if (amount <= 0) return alert("กรอกจำนวนเงินรายจ่ายให้ถูกต้องครับ");
+    const d = currentDate();
+    state.costsByDate[d] = state.costsByDate[d] || [];
+    state.costsByDate[d].push({ id: crypto.randomUUID(), type, note, amount });
+    document.getElementById("costNote").value = "";
+    document.getElementById("costAmount").value = "";
+    saveState();
+    renderAll();
+  }
+
+  function delCost(id) {
+    const d = currentDate();
+    state.costsByDate[d] = (state.costsByDate[d] || []).filter(x => x.id !== id);
+    saveState();
+    renderAll();
+  }
+
+  function addStock() {
+    const name = document.getElementById("stockName").value.trim();
+    const qty = Number(document.getElementById("stockQty").value);
+    const unit = document.getElementById("stockUnit").value.trim() || "ชิ้น";
+    if (!name) return alert("กรอกชื่อสินค้าก่อนครับ");
+    state.stock.push({ id: crypto.randomUUID(), name, qty, unit });
+    document.getElementById("stockName").value = "";
+    document.getElementById("stockUnit").value = "";
+    saveState();
+    renderStock();
+  }
+
+  function adjustStock(id, delta) {
+    const item = state.stock.find(x => x.id === id);
+    if (!item) return;
+    item.qty = Math.max(0, Number((item.qty + delta).toFixed(2)));
+    saveState();
+    renderStock();
+  }
+
+  function addEmployee() {
+    const name = document.getElementById("empName").value.trim();
+    const days = Number(document.getElementById("empDays").value);
+    const rate = Number(document.getElementById("empRate").value);
+    if (!name || days < 0 || rate < 0) return alert("กรอกข้อมูลพนักงานให้ครบครับ");
+    state.employees.push({ id: crypto.randomUUID(), name, days, rate });
+    document.getElementById("empName").value = "";
+    saveState();
+    renderWages();
+  }
+
+  function delEmployee(id) {
+    state.employees = state.employees.filter(x => x.id !== id);
+    saveState();
+    renderWages();
+  }
+
+  function renderAll() {
+    const d = currentDate();
+    document.querySelectorAll(".print-date").forEach(el => el.textContent = "วันที่: " + d);
+
+    const sales = state.salesByDate[d] || [];
+    const costs = state.costsByDate[d] || [];
+
+    const totalSales = sales.reduce((s, x) => s + x.qty * x.price, 0);
+    const totalCost = costs.reduce((s, x) => s + x.amount, 0);
+    const net = totalSales - totalCost;
+
+    document.getElementById("salesTotal").textContent = fmt(totalSales);
+    document.getElementById("salesCount").textContent = sales.length + " รายการ";
+
+    document.getElementById("salesBody").innerHTML = sales.map(x => `
+      <tr>
+        <td>${escapeHtml(x.item)}</td>
+        <td class="num">${x.qty}</td>
+        <td class="num">${fmt(x.price)}</td>
+        <td class="num"><strong>${fmt(x.qty * x.price)}</strong></td>
+        <td class="no-print"><button class="btn btn-danger" onclick="delSale('${x.id}')">ลบ</button></td>
+      </tr>
+    `).join("") || `<tr><td colspan="5">ยังไม่มีข้อมูลยอดขายวันนี้</td></tr>`;
+
+    document.getElementById("pnlSales").textContent = fmt(totalSales);
+    document.getElementById("pnlCost").textContent = fmt(totalCost);
+    const pnlEl = document.getElementById("pnlNet");
+    pnlEl.textContent = (net >= 0 ? "กำไร " : "ขาดทุน ") + fmt(Math.abs(net));
+    pnlEl.className = "val " + (net >= 0 ? "ok" : "bad");
+
+    document.getElementById("costBody").innerHTML = costs.map(x => `
+      <tr>
+        <td>${escapeHtml(x.type)}</td>
+        <td>${escapeHtml(x.note)}</td>
+        <td class="num"><strong>${fmt(x.amount)}</strong></td>
+        <td class="no-print"><button class="btn btn-danger" onclick="delCost('${x.id}')">ลบ</button></td>
+      </tr>
+    `).join("") || `<tr><td colspan="4">ยังไม่มีข้อมูลต้นทุนวันนี้</td></tr>`;
+
+    renderStock();
+    renderWages();
+  }
+
+  function renderStock() {
+    document.getElementById("stockBody").innerHTML = state.stock.map(x => `
+      <tr>
+        <td>${escapeHtml(x.name)}</td>
+        <td class="num"><strong>${x.qty}</strong></td>
+        <td>${escapeHtml(x.unit)}</td>
+        <td class="no-print">
+          <button class="btn btn-soft" onclick="adjustStock('${x.id}', -1)">-1</button>
+          <button class="btn btn-soft" onclick="adjustStock('${x.id}', 1)">+1</button>
+        </td>
+      </tr>
+    `).join("") || `<tr><td colspan="4">ยังไม่มีสินค้าในคลัง</td></tr>`;
+  }
+
+  function renderWages() {
+    const totalWage = state.employees.reduce((s, e) => s + e.days * e.rate, 0);
+    document.getElementById("wageTotal").textContent = fmt(totalWage);
+
+    document.getElementById("wageBody").innerHTML = state.employees.map(e => `
+      <tr>
+        <td>${escapeHtml(e.name)}</td>
+        <td class="num">${e.days}</td>
+        <td class="num">${fmt(e.rate)}</td>
+        <td class="num"><strong>${fmt(e.days * e.rate)}</strong></td>
+        <td class="no-print"><button class="btn btn-danger" onclick="delEmployee('${e.id}')">ลบ</button></td>
+      </tr>
+    `).join("") || `<tr><td colspan="5">ยังไม่มีข้อมูลพนักงาน</td></tr>`;
+  }
+
+  function exportPDF(pageTitle) {
+    const prevTitle = document.title;
+    document.title = `เสือใหญ่คาเฟ่ - ${pageTitle} (${currentDate()})`;
+    window.print();
+    document.title = prevTitle;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+  }
+
+  document.getElementById("globalDate").value = todayStr();
+  renderAll();
+</script>
 </body>
 </html>
